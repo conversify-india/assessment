@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Assessment</title>
+    <style>
+        :root {
+            --bg: #eef1f4;
+            --page: #fff;
+            --ink: #17212b;
+            --line: #c5ced8;
+            --blue: #1555a8;
+            color-scheme: light
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 "Segoe UI", system-ui, sans-serif
+        }
+
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 32px 22px;
+            background: var(--page);
+            min-height: 100vh;
+            box-sizing: border-box
+        }
+
+        h1,
+        h2 {
+            font-family: Cambria, Georgia, serif;
+            line-height: 1.25
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--blue);
+            padding-bottom: 4px;
+            margin-top: 36px
+        }
+
+        fieldset {
+            border: 0;
+            padding: 0;
+            margin: 22px 0
+        }
+
+        legend {
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        label {
+            display: block;
+            border: 1px solid var(--line);
+            padding: 8px 12px;
+            margin: 6px 0;
+            border-radius: 4px;
+            cursor: pointer
+        }
+
+        input[type=text],
+        input[type=tel] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin: 6px 0;
+            font: inherit;
+            background: var(--page);
+            color: var(--ink);
+            border: 1px solid var(--line)
+        }
+
+        button {
+            font: inherit;
+            padding: 11px 22px;
+            background: var(--blue);
+            color: var(--page);
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer
+        }
+
+        #bar {
+            position: sticky;
+            top: 0;
+            background: var(--page);
+            border-bottom: 1px solid var(--line);
+            padding: 10px 0;
+            font-weight: 600
+        }
+
+        #quiz {
+            user-select: none
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        td,
+        th {
+            border: 1px solid var(--line);
+            padding: 8px;
+            text-align: left
+        }
+
+        [hidden] {
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section id="start">
+            <h1>Assessment</h1>
+            <p>32 questions on attention to detail, editing tasks, reasoning and English. You have 30 minutes.</p>
+            <ul>
+                <li>Take the test alone, in one sitting. Do not refresh or close the page.</li>
+                <li>Leaving this tab or window is recorded and shown in your result.</li>
+                <li>There is no negative marking.</li>
+            </ul>
+            <input type="text" id="name" placeholder="Full name"><input type="tel" id="phone"
+                placeholder="Mobile number">
+            <p id="err" role="alert"></p><button id="go">Start test</button>
+        </section>
+        <section id="quiz" hidden>
+            <div id="bar"></div>
+            <div id="qs"></div>
+            <p id="warn" role="alert"></p><button id="send">Submit test</button>
+        </section>
+        <section id="result" hidden></section>
+    </main>
+    <script>
+        const S = ["Attention to detail", "Editing tasks", "Reasoning", "English"], N = [9, 6, 8, 9];
+        const Q = `Which code is exactly the same as INV-80417-QX/2026?|INV-80471-QX/2026|INV-80417-QX/2026|INV-80417-XQ/2026|INV-80417-QX/2062
+Which pair is exactly identical?|Mohd. Faizan and Mohd Faizan|98370 51624 and 98370 51264|A-14/2 Park Enclave and A-14/2 Park Enclave|07/11/2026 and 11/07/2026
+How many times does the letter “e” appear? “The new server stores every file here.”|9|10|11|8
+Which word is spelled incorrectly?|Necessary|Separate|Occured|Received
+Which date does not exist?|29 February 2027|29 February 2028|31 August 2027|30 November 2027
+A bill lists 1,250, 3,475 and 2,180, with a total of 6,805. What is correct?|The total is right|The total should be 6,905|The total should be 6,895|The total should be 7,005
+Which list is in alphabetical order?|Mehta, Mehra, Mishra|Mishra, Mehra, Mehta|Mehra, Mehta, Mishra|Mehra, Mishra, Mehta
+Headings are numbered 1, 2, 4, 5. What should you do?|Delete heading 5|Leave it as it is|Check whether section 3 is missing or the numbering is wrong|Remove all the numbers
+Which line has an error?|Please sign the form today.|We have received the the payment.|The files were sent on Monday.|Kindly check the attached list.
+Change “colour” to “color” except in company names. How many changes are needed? “The colour of the Colour House logo is one colour.”|1|2|3|0
+You must shorten an article without changing its meaning. What should you remove first?|Key figures|The conclusion|Repeated points|Names of people
+The client asks for the latest version. Which file do you open first?|Report_final, saved 2 December|Report_v2, saved 8 December|Report_new, saved 28 November|Report_old, saved 5 December
+Which line has a mismatch?|All four members: Ravi, Neha and Imran.|Both files, A and B, are ready.|A dozen pens, 12 in total.|Half of 90 pages is 45.
+Sort the list A to Z, remove duplicates, then number it: Pen, Book, Pen, Ink. What is the result?|1 Pen, 2 Book, 3 Ink|1 Book, 2 Ink, 3 Pen|1 Book, 2 Ink, 3 Pen, 4 Pen|1 Ink, 2 Book, 3 Pen
+You edit 6 pages an hour. You start 21 pages at 10:15 am and take one 30-minute break. When do you finish?|1:45 pm|2:00 pm|2:15 pm|2:45 pm
+What comes next? 3, 7, 16, 35, 74, ?|148|149|153|155
+One typist types 3 pages in 12 minutes. How many minutes do 4 equally fast typists need for 20 pages?|20|80|16|5
+What comes next? B, E, J, Q, ?|X|Y|Z|W
+If FONT is written as GQQX, how is PAGE written?|QBHF|QCJI|RCJI|QCIH
+Every file in a folder is an image. Some images are scanned. What must be true?|Some files in the folder are scanned|All images are in the folder|The folder has no video file|All scanned files are in the folder
+Asha edited a file after Ben. Chirag edited it before Ben. Dev edited it after Asha. Who edited second?|Asha|Ben|Chirag|Dev
+A price rises by 25%. By what percentage must it fall to return to the old price?|25%|20%|15%|30%
+What is the smaller angle between clock hands at 3:30?|90°|75°|60°|105°
+The list of corrections ___ attached.|are|is|were|have
+Which request is clearest for an international client?|Please revert back the file by Friday.|Please send the file back by Friday.|Please return back the file till Friday.|Kindly do the needful for the file.
+Which sentence is correct?|Its important that the file keeps it’s format.|It’s important that the file keeps its format.|Its important that the file keeps its format.|It’s important that the file keeps it’s format.
+I ___ on this project since Monday.|am working|have been working|was working|work
+“Meticulous” means:|very quick|very careful about details|careless|talkative
+Which word is most nearly the opposite of “concise”?|brief|wordy|clear|exact
+Which part has the error? “Each of the pages / have been / checked by / our team.”|Each of the pages|have been|checked by|our team
+Your instruction: “Print only after written approval.” The client says on a call, “Looks fine.” What do you do?|Print immediately|Ask the client to confirm in writing before printing|Print half the copies|Cancel the order
+Which sentence is punctuated correctly?|However, the images, which were blurry, have been replaced.|However the images, which were blurry have been replaced.|However, the images which were blurry, have been replaced.|However; the images, which were blurry, have been replaced.`.split("\n").map(l => l.split("|"));
+        const K = "13310201120002010331123012301233", $ = id => document.getElementById(id);
+        const SHEET_URL = "https://script.google.com/macros/s/AKfycbx1kAm081F8xMyC0Hq81Vk1G1tbxWFqSWGV1hoUAT2M3sXeBs0LwF97oKdUGf2etvLD/exec";
+        const STORE = "assessment-v3";
+        let who, phone, t0, timer, away = 0, done = false, asked = false;
+        const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
+        function show(html) { $("start").hidden = $("quiz").hidden = true; $("result").hidden = false; $("result").innerHTML = html; scrollTo(0, 0) }
+        try { const old = localStorage.getItem(STORE); if (old) show(old) } catch (e) { }
+        $("go").onclick = () => {
+            who = $("name").value.trim(); phone = $("phone").value.trim();
+            if (!who || phone.replace(/\D/g, "").length < 10) { $("err").textContent = "Enter your full name and a 10-digit mobile number."; return }
+            let base = 0, n = 1;
+            S.forEach((s, k) => {
+                const h = document.createElement("h2"); h.textContent = s; $("qs").append(h);
+                mix([...Array(N[k]).keys()].map(x => x + base)).forEach(i => {
+                    const f = document.createElement("fieldset"), g = document.createElement("legend"); g.textContent = n++ + ". " + Q[i][0]; f.append(g);
+                    mix([0, 1, 2, 3]).forEach(o => { const l = document.createElement("label"), r = document.createElement("input"); r.type = "radio"; r.name = "q" + i; r.value = o; l.append(r, " " + Q[i][o + 1]); f.append(l) });
+                    $("qs").append(f)
+                });
+                base += N[k]
+            });
+            $("start").hidden = true; $("quiz").hidden = false; t0 = Date.now(); timer = setInterval(tick, 500); tick()
+        };
+        function tick() { const left = Math.max(0, 1800 - Math.floor((Date.now() - t0) / 1000)); $("bar").textContent = "Time left " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (!left) finish() }
+        document.addEventListener("visibilitychange", () => { if (document.hidden && t0 && !done) away++ });
+        let blurred = 0; addEventListener("blur", () => { if (t0 && !done) blurred++ });
+        ["copy", "cut", "contextmenu"].forEach(e => $("quiz").addEventListener(e, x => x.preventDefault()));
+        $("send").onclick = () => {
+            const left = Q.length - document.querySelectorAll("#qs input:checked").length;
+            if (left && !asked) { asked = true; $("warn").textContent = left + " unanswered. Press Submit test again to finish anyway."; return }
+            finish()
+        };
+        function finish() {
+            if (done) return; done = true; clearInterval(timer);
+            let base = 0, total = 0, rows = ""; const marks = [];
+            S.forEach((s, k) => {
+                let m = 0; for (let i = base; i < base + N[k]; i++) { const c = document.querySelector(`input[name=q${i}]:checked`); if (c && +c.value === (+K[i] - i % 4 + 4) % 4) m++ }
+                base += N[k]; total += m; marks.push(m); rows += `<tr><td>${s}</td><td>${m} / ${N[k]}</td><td>${Math.round(m * 100 / N[k])}%</td></tr>`
+            });
+            const p = Math.round(total * 100 / Q.length), clean = t => t.replace(/[<>&]/g, "");
+            const grade = p >= 75 ? "Strong" : p >= 55 ? "Average" : "Needs improvement";
+            const html = `<h1>Your result</h1><p>${clean(who)}, ${clean(phone)}<br>${new Date().toLocaleString()}</p>
+ <h2>${total} / ${Q.length} (${p}%): ${grade}</h2><table><tr><th>Section</th><th>Marks</th><th>Score</th></tr>${rows}</table>
+ <p>Time taken: ${Math.min(30, Math.ceil((Date.now() - t0) / 60000))} min<br>Times the tab was hidden: ${away}<br>Times the window lost focus: ${blurred}</p>
+ <p><strong>Take a screenshot of this whole result and send it to the recruiter.</strong></p>`;
+            if (SHEET_URL.startsWith("https://")) fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ name: who, phone, marks, total, percent: p, grade, minutes: Math.min(30, Math.ceil((Date.now() - t0) / 60000)), hidden: away, blurred }) }).catch(() => { });
+            try { localStorage.setItem(STORE, html) } catch (e) { }
+            show(html)
+        }
+    </script>
+</body>
+
+</html>
