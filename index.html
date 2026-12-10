@@ -120,7 +120,8 @@
     <main>
         <section id="start">
             <h1>Assessment</h1>
-            <p>32 questions on attention to detail, editing tasks, reasoning and English. You have 30 minutes.</p>
+            <p>40 questions on attention to detail, editing tasks, reasoning, English, Word and PDF. You have 45
+                minutes.</p>
             <ul>
                 <li>Take the test alone, in one sitting. Do not refresh or close the page.</li>
                 <li>Leaving this tab or window is recorded and shown in your result.</li>
@@ -138,7 +139,7 @@
         <section id="result" hidden></section>
     </main>
     <script>
-        const S = ["Attention to detail", "Editing tasks", "Reasoning", "English"], N = [9, 6, 8, 9];
+        const S = ["Attention to detail", "Editing tasks", "Reasoning", "English", "Word and PDF"], N = [9, 6, 8, 9, 8];
         const Q = `Which code is exactly the same as INV-80417-QX/2026?|INV-80471-QX/2026|INV-80417-QX/2026|INV-80417-XQ/2026|INV-80417-QX/2062
 Which pair is exactly identical?|Mohd. Faizan and Mohd Faizan|98370 51624 and 98370 51264|A-14/2 Park Enclave and A-14/2 Park Enclave|07/11/2026 and 11/07/2026
 How many times does the letter “e” appear? “The new server stores every file here.”|9|10|11|8
@@ -170,10 +171,18 @@ I ___ on this project since Monday.|am working|have been working|was working|wor
 Which word is most nearly the opposite of “concise”?|brief|wordy|clear|exact
 Which part has the error? “Each of the pages / have been / checked by / our team.”|Each of the pages|have been|checked by|our team
 Your instruction: “Print only after written approval.” The client says on a call, “Looks fine.” What do you do?|Print immediately|Ask the client to confirm in writing before printing|Print half the copies|Cancel the order
-Which sentence is punctuated correctly?|However, the images, which were blurry, have been replaced.|However the images, which were blurry have been replaced.|However, the images which were blurry, have been replaced.|However; the images, which were blurry, have been replaced.`.split("\n").map(l => l.split("|"));
-        const K = "13310201120002010331123012301233", $ = id => document.getElementById(id);
-        const SHEET_URL = "https://script.google.com/macros/s/AKfycbx1kAm081F8xMyC0Hq81Vk1G1tbxWFqSWGV1hoUAT2M3sXeBs0LwF97oKdUGf2etvLD/exec";
-        const STORE = "assessment-v3";
+Which sentence is punctuated correctly?|However, the images, which were blurry, have been replaced.|However the images, which were blurry have been replaced.|However, the images which were blurry, have been replaced.|However; the images, which were blurry, have been replaced.
+Which shortcut saves a document?|Ctrl+P|Ctrl+S|Ctrl+N|Ctrl+F
+Which Word tool copies the formatting of one text to another?|Spell check|Word count|Format Painter|Page Setup
+What is the quickest way to change every “2025” to “2026” in a long document?|Find and Replace|Retype each one|AutoSave|Print Preview
+Which Word feature shows your edits so a client can accept or reject them?|Page Borders|Track Changes|Mail Merge|Watermark
+Which file type best keeps the same layout on different devices?|TXT|CSV|PDF|ZIP
+You need one PDF from three separate PDFs. Which option do you use?|Compress|Combine or Merge files|Redact|Rotate pages
+You need only pages 4–6 of a 20-page PDF as a new file. Which option do you use?|Extract pages|Add comment|Recognise text|Protect
+Which shortcut in Word starts a new page at the cursor?|Shift+Enter|Alt+Enter|Ctrl+Enter|Ctrl+N`.split("\n").map(l => l.split("|"));
+        const K = "1331020112000201033112301230123313202221", $ = id => document.getElementById(id);
+        const SHEET_URL = "https://script.google.com/macros/s/AKfycbzG_4NuBDh4RIVxMIdDENj_lQdl54jaFaFJ2_GZwRhsovBfGpEMryQoYUfLs1FwQ97Y/exec";
+        const STORE = "assessment-v5";
         let who, phone, t0, timer, away = 0, done = false, asked = false;
         const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
         function show(html) { $("start").hidden = $("quiz").hidden = true; $("result").hidden = false; $("result").innerHTML = html; scrollTo(0, 0) }
@@ -193,7 +202,7 @@ Which sentence is punctuated correctly?|However, the images, which were blurry, 
             });
             $("start").hidden = true; $("quiz").hidden = false; t0 = Date.now(); timer = setInterval(tick, 500); tick()
         };
-        function tick() { const left = Math.max(0, 1800 - Math.floor((Date.now() - t0) / 1000)); $("bar").textContent = "Time left " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (!left) finish() }
+        function tick() { const left = Math.max(0, 2700 - Math.floor((Date.now() - t0) / 1000)); $("bar").textContent = "Time left " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (!left) finish() }
         document.addEventListener("visibilitychange", () => { if (document.hidden && t0 && !done) away++ });
         let blurred = 0; addEventListener("blur", () => { if (t0 && !done) blurred++ });
         ["copy", "cut", "contextmenu"].forEach(e => $("quiz").addEventListener(e, x => x.preventDefault()));
@@ -213,9 +222,9 @@ Which sentence is punctuated correctly?|However, the images, which were blurry, 
             const grade = p >= 75 ? "Strong" : p >= 55 ? "Average" : "Needs improvement";
             const html = `<h1>Your result</h1><p>${clean(who)}, ${clean(phone)}<br>${new Date().toLocaleString()}</p>
  <h2>${total} / ${Q.length} (${p}%): ${grade}</h2><table><tr><th>Section</th><th>Marks</th><th>Score</th></tr>${rows}</table>
- <p>Time taken: ${Math.min(30, Math.ceil((Date.now() - t0) / 60000))} min<br>Times the tab was hidden: ${away}<br>Times the window lost focus: ${blurred}</p>
+ <p>Time taken: ${Math.min(45, Math.ceil((Date.now() - t0) / 60000))} min<br>Times the tab was hidden: ${away}<br>Times the window lost focus: ${blurred}</p>
  <p><strong>Take a screenshot of this whole result and send it to the recruiter.</strong></p>`;
-            if (SHEET_URL.startsWith("https://")) fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ name: who, phone, marks, total, percent: p, grade, minutes: Math.min(30, Math.ceil((Date.now() - t0) / 60000)), hidden: away, blurred }) }).catch(() => { });
+            if (SHEET_URL.startsWith("https://")) fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ name: who, phone, marks, total, percent: p, grade, minutes: Math.min(45, Math.ceil((Date.now() - t0) / 60000)), hidden: away, blurred }) }).catch(() => { });
             try { localStorage.setItem(STORE, html) } catch (e) { }
             show(html)
         }
